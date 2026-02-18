@@ -1,0 +1,12 @@
+breed_name,group,origin_country,avg_life,weight,height,colour,shedding,activity,size
+Beagle,Hound,UK,14,10,33,Tri-color,Medium,Companion,Small
+Husky,Working,Siberia,12,25,55,White/Black,High,Sled/Working,Medium
+Shitzu,Toy,China,13,6,25,White/Brown,Low,Companion,Small
+Labrador,Sporting,Canada,12,30,57,Yellow/Black,Medium,Hunting,Big
+Poodle,Non-Sporting,Germany,14,20,45,White/Black,Low,Companion/Show,Medium
+Boxer,Working,Germany,10,30,60,Fawn/Brindle,Medium,Guarding,Big
+Dachshund,Hound,Germany,13,8,22,Brown/Black,Low,Hunting,Small
+Golden,Sporting,UK,12,32,55,Golden,Medium,Hunting,Big
+Chihuahua,Toy,Mexico,14,3,15,Tan/White,Low,Companion,Small
+Rottweiler,Working,Germany,10,45,62,Black/Brown,Medium,Guarding,Big
+Poodle,123,Germany,14,20,45,White/Black,Low,Companion/Show,Medium

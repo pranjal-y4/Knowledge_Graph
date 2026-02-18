@@ -1,0 +1,91 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dkg:  <http://example.org/dogkg#> .
+
+dkg:DogShape
+    a sh:NodeShape ;
+    sh:targetClass dkg:Dog ;
+    
+    # Dog must have a name
+    sh:property [
+        sh:path dkg:hasName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    
+    # Dog must have a breed
+    sh:property [
+        sh:path dkg:hasBreed ;
+        sh:class dkg:Breed ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    
+    # Optional parent/ancestor relationship
+    sh:property [
+        sh:path dkg:ancestorOf ;
+        sh:class dkg:Dog ;
+        sh:minCount 0 ;
+    ] ;
+    
+    # Optional registered organization
+    sh:property [
+        sh:path dkg:recognizedBy ;
+        sh:class dkg:Organization ;
+        sh:minCount 0 ;
+    ] ;
+    
+    # Optional training
+    sh:property [
+        sh:path dkg:hasTrained ;
+        sh:class dkg:Training ;
+        sh:minCount 0 ;
+    ] ;
+    
+    # Optional food
+    sh:property [
+        sh:path dkg:eats ;
+        sh:class dkg:Food ;
+        sh:minCount 0 ;
+    ] ;
+    
+    # Optional health issues
+    sh:property [
+        sh:path dkg:hasHealthIssue ;
+        sh:class dkg:MedicalHealth ;
+        sh:minCount 0 ;
+    ] .
+
+dkg:BreedShape
+    a sh:NodeShape ;
+    sh:targetClass dkg:Breed ;
+    
+    # Optional origin country
+    sh:property [
+        sh:path dkg:hasOrigin ;
+        sh:class dkg:Country ;
+        sh:minCount 0 ;
+    ] ;
+    
+    # Datatype properties
+    sh:property [
+        sh:path dkg:inBreedGroup ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+    ] ;
+    sh:property [
+        sh:path dkg:hasCoat ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+    ] ;
+    sh:property [
+        sh:path dkg:size ;
+        sh:class dkg:Size ;
+        sh:minCount 0 ;
+    ] ;
+    sh:property [
+        sh:path dkg:activity ;
+        sh:class dkg:Role ;
+        sh:minCount 0 ;
+    ] .

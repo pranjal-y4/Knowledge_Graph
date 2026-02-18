@@ -1,0 +1,134 @@
+@prefix dkg:  <http://example.org/dogkg#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+dkg: a owl:Ontology ;
+  rdfs:comment "Dog Knowledge Graph Core Ontology (enriched)."@en .
+
+# Classes
+dkg:Dog            a owl:Class ; rdfs:label "Dog"@en .
+dkg:Breed          a owl:Class ; rdfs:label "BreedsOfDogs"@en .
+dkg:Organization   a owl:Class ; rdfs:label "Registered Organization"@en .
+dkg:MedicalHealth  a owl:Class ; rdfs:label "Health Issues"@en .
+dkg:PhysicalTraits a owl:Class ; rdfs:label "Physical Traits"@en .
+
+# New classes
+dkg:Country     a owl:Class ; rdfs:label "Country"@en .
+dkg:Food a owl:Class ; rdfs:label "Food"@en .
+dkg:Training a owl:Class ; rdfs:label "Training"@en .
+
+
+# Subclasses
+dkg:Coat a owl:Class ; rdfs:subClassOf dkg:PhysicalTraits ; rdfs:label "Coat Type"@en .
+dkg:Size a owl:Class ; rdfs:subClassOf dkg:PhysicalTraits ; rdfs:label "Size of the Dog"@en .
+dkg:Role a owl:Class ; rdfs:subClassOf dkg:PhysicalTraits ; rdfs:label "Role of the Dog"@en .
+
+dkg:Small a owl:Class ; rdfs:subClassOf dkg:Size ; rdfs:label "Small Dogs"@en .
+dkg:Big         a owl:Class ; rdfs:subClassOf dkg:Size ; rdfs:label "Big/ Large Dogs"@en .
+dkg:Medium       a owl:Class ; rdfs:subClassOf dkg:Size ; rdfs:label "Medium Dogs"@en .
+
+# Object properties
+dkg:hasBreed a owl:ObjectProperty ;
+  rdfs:domain dkg:Dog ; rdfs:range dkg:Breed ;
+  rdfs:label "Has Breed"@en ;
+  owl:inverseOf dkg:isBreedOf .
+
+dkg:isBreedOf a owl:ObjectProperty ;
+  rdfs:domain dkg:Breed ; rdfs:range dkg:Dog ;
+  rdfs:label "is breed of"@en .
+
+dkg:recognizedBy a owl:ObjectProperty ;
+  rdfs:domain dkg:Dog ; rdfs:range dkg:Organization ;
+  rdfs:label "registered within org"@en .
+
+dkg:hasHealthIssue a owl:ObjectProperty ;
+  rdfs:domain dkg:Dog ; rdfs:range dkg:MedicalHealth ;
+  rdfs:label "Prone to"@en .
+
+dkg:hasTraits a owl:ObjectProperty ;
+  rdfs:domain dkg:Breed ; rdfs:range dkg:PhysicalTraits ;
+  rdfs:label "Has Physical traits of"@en .
+
+dkg:hasOrigin a owl:ObjectProperty ;
+  rdfs:domain dkg:Breed ; rdfs:range dkg:Country ;
+  rdfs:label "has origin"@en .
+
+dkg:hasTrained a owl:ObjectProperty ;
+  rdfs:domain dkg:Dog ; rdfs:range dkg:Training ;
+  rdfs:label "has trained"@en .
+
+dkg:eats a owl:ObjectProperty ;
+  rdfs:domain dkg:Dog ; rdfs:range dkg:Food ;
+  rdfs:label "eats"@en .
+
+dkg:size a owl:ObjectProperty ;
+  rdfs:domain dkg:Breed ;
+  rdfs:range dkg:Size ;
+  rdfs:label "size category"@en .
+
+dkg:activity a owl:ObjectProperty ;
+  rdfs:domain dkg:Breed ;
+  rdfs:range dkg:Role ;
+  rdfs:label "dog role / activity"@en .
+
+
+# Symmetric/Transitive
+dkg:relatedBreed a owl:ObjectProperty , owl:SymmetricProperty ;
+  rdfs:domain dkg:Breed ; rdfs:range dkg:Breed ;
+  rdfs:label "related breed"@en .
+
+dkg:ancestorOf a owl:ObjectProperty , owl:TransitiveProperty ;
+  rdfs:domain dkg:Dog ; rdfs:range dkg:Dog ;
+  rdfs:label "Ancestor of"@en ;
+  owl:inverseOf dkg:descendantOf .
+
+dkg:descendantOf a owl:ObjectProperty ;
+  rdfs:domain dkg:Dog ; rdfs:range dkg:Dog ;
+  rdfs:label "Descendant of"@en .
+
+
+# Datatype properties
+dkg:hasName a owl:DatatypeProperty , owl:FunctionalProperty ; #functional relationship when relationship is 1 to 1 
+  rdfs:domain dkg:Dog ; rdfs:range xsd:string ;
+  rdfs:label "has name"@en .
+
+dkg:hasRegistered a owl:DatatypeProperty ;
+  rdfs:domain dkg:Organization ; rdfs:range xsd:string ;
+  rdfs:label "has registered"@en .
+
+dkg:hasCoat a owl:DatatypeProperty ;
+  rdfs:domain dkg:Coat ; rdfs:range xsd:string ;
+  rdfs:label "has coat type"@en .
+
+dkg:inBreedGroup a owl:DatatypeProperty , owl:FunctionalProperty ; # should I add ??
+  rdfs:domain dkg:Breed ; rdfs:range xsd:string ;
+  rdfs:label "breed group"@en .
+
+dkg:hasHealthIssue a owl:DatatypeProperty ;
+  rdfs:domain dkg:MedicalHealth ; rdfs:range xsd:string ;
+  rdfs:label "Medical help"@en .
+
+# Constraints
+dkg:Dog rdfs:subClassOf [
+  a owl:Restriction ;
+  owl:onProperty dkg:hasBreed ;
+  owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+  owl:onClass dkg:Breed
+] .
+
+dkg:Dog rdfs:subClassOf [ #literal
+  a owl:Restriction ;
+  owl:onProperty dkg:hasName ;
+  owl:cardinality "1"^^xsd:nonNegativeInteger ;
+  owl:onClass dkg:Dog
+] .
+
+dkg:Dog rdfs:subClassOf[
+  a owl:Restriction ;
+  owl:onProperty dkg:recognizedBy ;
+  owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+  owl:onClass dkg:Organization
+] .
+

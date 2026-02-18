@@ -1,0 +1,20 @@
+@prefix dkg: <http://example.org/dogkg#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/dogkg/breed/Labrador> a dkg:Breed ;
+    owl:sameAs <http://dbpedia.org/resource/Labrador_Retriever> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q1341206> .
+
+<http://example.org/dogkg/breed/Shitzu> a dkg:Breed ;
+    owl:sameAs <http://dbpedia.org/resource/Shih_Tzu> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q163400> .
+
+<http://example.org/dogkg/breed/Husky> a dkg:Breed ;
+    owl:sameAs <http://dbpedia.org/resource/Siberian_Husky> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q126957> .
+
+<http://example.org/dogkg/breed/Beagle> a dkg:Breed ;
+    owl:sameAs <http://dbpedia.org/resource/Beagle> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q145> .
+

@@ -1,0 +1,143 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix rml: <http://semweb.mmlab.be/ns/rml#> .
+@prefix ql: <http://semweb.mmlab.be/ns/ql#> .
+@prefix dkg: <http://example.org/dogkg#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix map: <http://example.org/mapping#> .
+
+
+map:BreedMapping
+  a rr:TriplesMap ;
+  rml:logicalSource [
+    rml:source "breeds.csv" ;
+    rml:referenceFormulation ql:CSV
+  ] ;
+
+# Here its important to note IRI is created why ? because it is a distinct entity
+  rr:subjectMap [ # defines what is your subject of your triples?
+    rr:template "http://example.org/dogkg/breed/{breed_name}" ;
+    rr:class dkg:Breed
+  ] ;
+
+#Here why no IRI ? because this is a literal value 
+# So for a class it can have literal values and this will be separately given in your dataset and you dont create a specific IRI for these 
+# So think of this more like Beagle(breed) -> Toy (breedgroup)
+
+# This is a datatype property, the object is a literal
+  rr:predicateObjectMap [
+    rr:predicate dkg:inBreedGroup ; #here one thing is confusing predicate ???? so here important to note is that every datatype and objects are predicates in a triple
+    rr:objectMap [ rml:reference "group" ] #look at the csv column "group"
+  ] ;
+  
+  # object properties: these expect single-valued columns after exploding CSV
+
+  #This is a object property, object is an entity
+  rr:predicateObjectMap [
+    rr:predicate dkg:hasOrigin ;
+    rr:objectMap [
+      rr:template "http://example.org/dogkg/country/{origin_country}" ; #so here rml reference is origin_country
+      rr:termType rr:IRI
+    ]
+  ] ;
+
+
+  # coat / traits
+  rr:predicateObjectMap [
+    rr:predicate dkg:hasTraits ;
+    rr:objectMap [
+      rr:template "http://example.org/dogkg/coat/{coat_type}" ;
+      rr:termType rr:IRI
+    ]
+  ] ;
+
+  rr:predicateObjectMap [
+    rr:predicate dkg:size ;
+    rr:objectMap [
+      rr:template "http://example.org/dogkg/size/{size}" ;
+      rr:termType rr:IRI
+    ]
+];
+
+  rr:predicateObjectMap [
+    rr:predicate dkg:activity ;
+    rr:objectMap [
+      rr:template "http://example.org/dogkg/role/{activity}" ;
+      rr:termType rr:IRI
+    ]
+  ] .
+
+
+map:DogMapping
+  a rr:TriplesMap ;
+  rml:logicalSource [
+    rml:source "dogs.csv" ;
+    rml:referenceFormulation ql:CSV
+  ] ;
+
+  # Subject: each dog is a distinct entity
+  rr:subjectMap [
+    rr:template "http://example.org/dogkg/dog/{call_name}" ;
+    rr:class dkg:Dog
+  ] ;
+
+  # Dog's name
+  rr:predicateObjectMap [
+    rr:predicate dkg:hasName ;
+    rr:objectMap [ rml:reference "call_name" ]
+  ] ;
+
+  # Link dog to its breed using join with BreedMapping
+  rr:predicateObjectMap [
+    rr:predicate dkg:hasBreed ;
+    rr:objectMap [
+      rr:parentTriplesMap map:BreedMapping ;
+      rr:joinCondition [
+        rr:child "breed_key" ;
+        rr:parent "breed_name"
+      ]
+    ]
+  ] ;
+
+  rr:predicateObjectMap [
+  rr:predicate dkg:descendantOf ;
+  rr:objectMap [
+    rr:template "http://example.org/dogkg/dog/{parent_name}" ;
+    rr:termType rr:IRI
+  ]
+  ] ;
+
+  rr:predicateObjectMap [
+  rr:predicate dkg:recognizedBy ;
+  rr:objectMap [
+    rr:template "http://example.org/dogkg/organization/{registry}" ;
+    rr:termType rr:IRI
+  ]
+  ] ;
+
+
+  # Training (trained column)
+  rr:predicateObjectMap [
+    rr:predicate dkg:hasTrained ;
+    rr:objectMap [
+      rr:template "http://example.org/dogkg/training/{trained}" ;
+      rr:termType rr:IRI
+    ]
+  ] ;
+
+  # Food (food column)
+  rr:predicateObjectMap [
+    rr:predicate dkg:eats ;
+    rr:objectMap [
+      rr:template "http://example.org/dogkg/food/{food}" ;
+      rr:termType rr:IRI
+    ]
+  ] ;
+
+  # Health issues (medical health)
+  rr:predicateObjectMap [
+    rr:predicate dkg:hasHealthIssue ;
+    rr:objectMap [
+      rr:template "http://example.org/dogkg/medical/{health_issue}" ;
+      rr:termType rr:IRI
+    ]
+  ] .

@@ -1,0 +1,34 @@
+call_name,breed_key,parent_name,registry,trained,food,health_issue
+Bella,Beagle,Bella,AKC,Obedience,Kibbles,Gut
+Daisy,Beagle,Bella,AKC,Obedience,Home Cooked,Respiratory
+Bailey,Beagle,Bella,KCI,Agility,Kibbles,Respiratory
+Zoey,Beagle,Bella,AKC,Obedience,Home Cooked,Eyes
+Diesel,Beagle,Bella,KCI,Agility,Kibbles,Respiratory
+Sasha,Beagle,Bella,AKC,Obedience,Home Cooked,Eyes
+Max,Husky,Max,KCI,Agility,Home Cooked,Respiratory
+Molly,Husky,Max,AKC,Obedience,Home Cooked,Eyes
+Cooper,Husky,Max,KCI,Agility,Kibbles,Walking
+Roxy,Husky,Max,AKC,Obedience,Home Cooked,Respiratory
+Penny,Husky,Max,AKC,Obedience,Home Cooked,Respiratory
+Zeus,Husky,Max,KCI,Agility,Kibbles,Walking
+Jen,Labrador,Maggie,AKC,Obedience,Home Cooked,Walking
+Buddy,Labrador,Jen,KCI,Agility,Kibbles,Walking
+Maggie,Labrador,Dollar,AKC,Obedience,Home Cooked,Gut
+Oliver,Labrador,Dollar,KCI,Agility,Kibbles,Walking
+Ginger,Labrador,Dollar,AKC,Obedience,Home Cooked,Gut
+Dollar,Labrador,Ginger,KCI,Agility,Kibbles,Walking
+Luna,Shitzu,Charlie,AKC,Obedience,Kibbles,Eyes
+Charlie,Shitzu,Coco,KCI,Agility,Kibbles,Gut
+Harry,Shitzu,Charlie,AKC,Obedience,Home Cooked,Eyes
+Bentley,Shitzu,Coco,KCI,Agility,Kibbles,Gut
+Ruby,Shitzu,Charlie,AKC,Obedience,Home Cooked,Eyes
+Milo,Shitzu,Coco,KCI,Agility,Kibbles,Gut
+Rocky,Poodle,Daisy,KCI,Agility,Kibbles,Gut
+Lucy,Poodle,Daisy,AKC,Obedience,Home Cooked,Gut
+Tucker,Poodle,Daisy,KCI,Agility,Kibbles,Respiratory
+Lily,Poodle,Daisy,AKC,Obedience,Home Cooked,Gut
+Hunter,Poodle,Daisy,KCI,Agility,Kibbles,Respiratory
+Nala,Poodle,Daisy,AKC,Obedience,Home Cooked,Gut
+Bella,BeagleX,Bella,AKC,Obedience,Kibbles,Gut
+,Beagle,Bella,AKC,Obedience,Kibbles,Gut
+Roxy,Husky,Max,AKC,Obedience,Stones,Respiratory
